@@ -1,9 +1,9 @@
+import type { StatisticsBalanceDataItem } from './data-item'
 import { transactionsSelector, useTransactionsStore } from '@/entities/transactions'
 import { intervalStartSelector, useStatisticsStore } from '../../statistics.store'
-import type { StatisticsBalanceDataItem } from './data-item'
+import { getTransactionsGroupLabel } from '../../utils/get-transactions-group-label'
 import { useStatisticApproaches } from '../../hooks/use-statistics-approaches'
 import { useTransactionsGroups } from '../../hooks/use-transactions-groups'
-import { formatDateShort } from '@/shared/utils/datetime'
 import { sum } from '@/shared/utils/math'
 
 export function useStatisticsBalanceData() {
@@ -29,7 +29,7 @@ export function useStatisticsBalanceData() {
     const amount = transactionsBeforeGroupAmount + sum(groupAmounts.slice(0, index + 1))
 
     return ({
-      label: `${formatDateShort(group.start)} - ${formatDateShort(group.end)}`,
+      label: getTransactionsGroupLabel({ start: group.start, end: group.end }),
       value: amount,
     })
   })
