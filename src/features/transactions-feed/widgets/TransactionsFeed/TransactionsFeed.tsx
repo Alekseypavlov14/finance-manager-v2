@@ -1,8 +1,9 @@
 import { formatTransactionDate, Transaction, TransactionAmount, TransactionComment, TransactionDate, TransactionRow, useDisplayTransactions } from '@/features/display-transaction'
 import { losingTransactionTypes, receivingTransactionTypes, transactionsSelector, transactionTypeDeposit, transactionTypeWithdraw, useTransactionsStore } from '@/entities/transactions'
-import { displayTransactionsAmountSelector, displayTransactionsCommentsSelector, useSettingsStore } from '@/features/settings'
+import { displayTransactionsAmountSelector, displayTransactionsCommentsSelector, useReferenceCurrency, useSettingsStore } from '@/features/settings'
 import { currentPageSelector, updateCurrentPageSelector } from '@/shared/utils/pagination'
 import { groupingModeSelector, useTransactionsFeedStore } from '../../transactions-feed.store'
+import type { TransactionsGroup as ITransactionGroup } from '../../types/transactions-group'
 import { mapTransactionGroupingModeToLabelStrategy } from '../../constants'
 import { useTransactionsFeedPaginationStore } from '../../transactions-feed-pagination.store'
 import { useTransactionsGroupBalance } from '../../hooks/use-transactions-group-balance'
@@ -12,6 +13,8 @@ import { TransactionsGroupList } from '../../components/TransactionsGroupList'
 import { useTransactionsGroups } from '../../hooks/use-transactions-groups'
 import { TransactionsGroups } from '../../components/TransactionsGroups'
 import { TransactionsGroup } from '../../components/TransactionsGroup'
+import { useCurrencyRates } from '@/features/currencies-rates'
+import { formatAsMoney } from '@/shared/utils/formatters'
 import { useNavigation } from '@/app/navigation'
 import { Placeholder } from '@/shared/components/Placeholder'
 import { Pagination } from 'antd'
@@ -23,9 +26,13 @@ export function TransactionsFeed() {
   const transactions = useTransactionsStore(transactionsSelector)
   const { navigateUpdateTransactionPage } = useNavigation()
 
+  const referenceCurrency = useReferenceCurrency()
+  const { getCurrencyRate } = useCurrencyRates()
+  const referenceCurrencyRate = getCurrencyRate(referenceCurrency.code)
+
   const transactionGroups = useTransactionsGroups()
   const { getTransactionsGroupBalance } = useTransactionsGroupBalance()
-  const { formatAmountWithCurrency, formatAmountAsUSD } = useDisplayTransactions()
+  const { formatAmountWithCurrency } = useDisplayTransactions()
 
   const currentPage = useTransactionsFeedPaginationStore(currentPageSelector)
   const updateCurrentPage = useTransactionsFeedPaginationStore(updateCurrentPageSelector)
@@ -36,6 +43,16 @@ export function TransactionsFeed() {
   const displayTransactionsComments = useSettingsStore(displayTransactionsCommentsSelector)
   const displayTransactionsAmount = useSettingsStore(displayTransactionsAmountSelector)
 
+  function getGroupReceived(group: ITransactionGroup): string {
+    const received = getTransactionsGroupBalance(group).received * referenceCurrencyRate
+    return `${formatAsMoney(received)} ${referenceCurrency.code}` 
+  }
+
+  function getGroupLost(group: ITransactionGroup): string {
+    const lost = getTransactionsGroupBalance(group).lost * referenceCurrencyRate
+    return `${formatAsMoney(lost)} ${referenceCurrency.code}` 
+  }
+
   return (
     <div className={styles.TransactionsFeed}>
       <TransactionsGroups>
@@ -45,8 +62,8 @@ export function TransactionsFeed() {
               <div>{labelFormatter(group.groupingMoment)}</div>
 
               <div className={styles.GroupBalance}>
-                <div className={styles.GroupReceived}>{formatAmountAsUSD(getTransactionsGroupBalance(group).received)}</div>
-                <div className={styles.GroupLost}>{formatAmountAsUSD(getTransactionsGroupBalance(group).lost)}</div>
+                <div className={styles.GroupReceived}>{getGroupReceived(group)}</div>
+                <div className={styles.GroupLost}>{getGroupLost(group)}</div>
               </div>
             </TransactionsGroupLabel>
 
