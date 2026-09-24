@@ -1,13 +1,18 @@
 import { useStatisticsIncomesData } from '../../diagrams/incomes'
-import { useDisplayTransactions } from '@/features/display-transaction'
+import { useReferenceCurrency } from '@/features/settings'
 import { StatisticsBlockLabel } from '../../components/StatisticsBlockLabel'
 import { StatisticsBlock } from '../../components/StatisticsBlock'
+import { formatAsMoney } from '@/shared/utils/formatters'
 import { BarChartSetup } from '@/features/charts'
 import { greenColor } from '@/app/theme'
 
 export function StatisticsIncomesChart() {
   const statisticsIncomesData = useStatisticsIncomesData()
-  const { formatAmountAsUSD } = useDisplayTransactions()
+  const referenceCurrency = useReferenceCurrency()
+    
+  function valueFormatter(value: number) {
+    return `${formatAsMoney(value)} ${referenceCurrency.code}`
+  }
   
   return (
     <StatisticsBlock>
@@ -16,7 +21,7 @@ export function StatisticsIncomesChart() {
       <BarChartSetup 
         data={statisticsIncomesData} 
         displayValueKey='Incomes' 
-        valueFormatter={formatAmountAsUSD}
+        valueFormatter={valueFormatter}
         color={greenColor} 
       />
     </StatisticsBlock>

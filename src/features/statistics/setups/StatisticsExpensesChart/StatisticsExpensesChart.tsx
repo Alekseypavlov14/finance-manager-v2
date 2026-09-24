@@ -1,13 +1,18 @@
 import { useStatisticsExpensesData } from '../../diagrams/expenses'
-import { useDisplayTransactions } from '@/features/display-transaction'
+import { useReferenceCurrency } from '@/features/settings'
 import { StatisticsBlockLabel } from '../../components/StatisticsBlockLabel'
 import { StatisticsBlock } from '../../components/StatisticsBlock'
 import { BarChartSetup } from '@/features/charts'
+import { formatAsMoney } from '@/shared/utils/formatters'
 import { redColor } from '@/app/theme'
 
 export function StatisticsExpensesChart() {
   const statisticsExpensesData = useStatisticsExpensesData()
-  const { formatAmountAsUSD } = useDisplayTransactions()
+  const referenceCurrency = useReferenceCurrency()
+  
+  function valueFormatter(value: number) {
+    return `${formatAsMoney(value)} ${referenceCurrency.code}`
+  }
 
   return (
     <StatisticsBlock>
@@ -16,7 +21,7 @@ export function StatisticsExpensesChart() {
       <BarChartSetup 
         data={statisticsExpensesData} 
         displayValueKey='Expenses' 
-        valueFormatter={formatAmountAsUSD}
+        valueFormatter={valueFormatter}
         color={redColor} 
       />
     </StatisticsBlock>
