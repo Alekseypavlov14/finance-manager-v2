@@ -1,5 +1,6 @@
-import { destinationAmountSelector, destinationCurrencyIdSelector, sourceAmountSelector, sourceCurrencyIdSelector, updateDestinationAmountSelector, updateSourceAmountSelector, useRatesCalculatorStore } from '../rates-calculator.store'
+import { destinationAmountSelector, destinationCurrencyIdSelector, sourceAmountSelector, sourceCurrencyIdSelector, updateDestinationAmountSelector, updateDestinationCurrencyIdSelector, updateSourceAmountSelector, updateSourceCurrencyIdSelector, useRatesCalculatorStore } from '../rates-calculator.store'
 import { useCurrencyRates } from '@/features/currencies-rates'
+import { useReferenceCurrency } from '@/features/settings'
 import { useEffect } from 'react'
 
 export function useRatesCalculator() {
@@ -12,6 +13,15 @@ export function useRatesCalculator() {
 
   const updateSourceAmount = useRatesCalculatorStore(updateSourceAmountSelector)
   const updateDestinationAmount = useRatesCalculatorStore(updateDestinationAmountSelector)
+  const updateSourceCurrencyId = useRatesCalculatorStore(updateSourceCurrencyIdSelector)
+  const updateDestinationCurrencyId = useRatesCalculatorStore(updateDestinationCurrencyIdSelector)
+
+  const referenceCurrency = useReferenceCurrency()
+
+  useEffect(() => {
+    updateSourceCurrencyId(referenceCurrency.id)
+    updateDestinationCurrencyId(referenceCurrency.id)
+  }, []) 
 
   useEffect(() => {
     const sourceCurrencyRate = getCurrencyRateById(sourceCurrencyId)
