@@ -64,13 +64,12 @@ export function BarChartSetup({
       height={height}
       responsive
     >
-      {displayXAxis ? (
-        <XAxis 
-          padding={{ left: 10, right: 10 }} 
-          dataKey={'label'}
-          ticks={ticks}
-        />
-      ) : null}
+      <XAxis 
+        padding={{ left: 10, right: 10 }} 
+        hide={!displayXAxis}
+        dataKey={'label'}
+        ticks={ticks}
+      />
 
       <YAxis 
         dataKey={'value'} 
