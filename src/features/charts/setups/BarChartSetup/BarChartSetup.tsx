@@ -36,10 +36,10 @@ export function BarChartSetup({
   dataDomain,
   optimalDataDomain,
 
-  displayXAxis = true,
+  displayXAxis = false,
   displayYAxis = false,
 
-  displayHorizontalLines = true,
+  displayHorizontalLines = false,
   displayVerticalLines = false,
 
   displayHorizontalReferenceLine = true,

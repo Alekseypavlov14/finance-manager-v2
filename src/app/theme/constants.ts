@@ -5,18 +5,19 @@ export const greenColor = 'var(--green)'
 export const yellowColor = 'var(--yellow)'
 export const redColor = 'var(--red)'
 export const textColor = 'var(--grey-200)'
+export const borderColor = 'var(--grey-700)'
 
 export const themeConfig: ThemeConfig = {
   token: {
-    colorPrimary: '#7F78FF',
+    colorPrimary: '#2F6BEB',
     colorBorder: '#DDDDDD',
 
     colorBgContainer: '#FFFFFF',
-    colorText: '#222222',
+    colorText: '#2A2D32',
     colorTextPlaceholder: '#444444',
-    colorBorderBg: '#DDDDDD',
+    colorBorderBg: '#F0F0F0',
 
-    colorSplit: '#EBEBEB',
+    colorSplit: '#F0F0F0',
 
     colorBgElevated: '#FFFFFF',
 
@@ -26,8 +27,8 @@ export const themeConfig: ThemeConfig = {
   },
   components: {
     Select: {
-      optionActiveBg: '#7F78FF4D',
-      optionSelectedBg: '#7F78FF',
+      optionActiveBg: '#2F6BEB',
+      optionSelectedBg: '#2F6BEB',
       optionSelectedColor: '#FFFFFF'
     }
   }

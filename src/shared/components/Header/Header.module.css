@@ -2,8 +2,8 @@
   width: 100%;
   padding: 15px 0px;
   
-  box-shadow: var(--shadow-base);
   background-color: var(--white);
+  border-bottom: 1px solid var(--grey-700);
   
   position: sticky;
   top: 0;

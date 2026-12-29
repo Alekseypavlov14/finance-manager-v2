@@ -36,10 +36,10 @@ export function LineChartSetup({
   dataDomain,
   optimalDataDomain,
 
-  displayXAxis = true,
+  displayXAxis = false,
   displayYAxis = false,
 
-  displayHorizontalLines = true,
+  displayHorizontalLines = false,
   displayVerticalLines = false,
 
   displayHorizontalReferenceLine = true,
@@ -87,6 +87,7 @@ export function LineChartSetup({
           dataKey={'value'} 
           fill={color} 
           name={displayValueKey} 
+          dot={false}
         />
   
         <Tooltip
