@@ -1,7 +1,7 @@
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { getAdjustedTicks, getBalancedTicksIndexes } from '../../utils/get-adjusted-ticks'
+import { borderColor, primaryColor, textColor } from '@/app/theme'
 import { getOptimalDataDomainFromSample } from '../../utils/get-optimal-data-domain'
-import { primaryColor, textColor } from '@/app/theme'
 import { DEFAULT_CHART_HEIGHT } from '../../constants'
 import type { DataDomain } from '../../types/data-domain'
 import type { DataItem } from '../../types/data-item'
@@ -102,6 +102,7 @@ export function LineChartSetup({
         <CartesianGrid
           horizontal={displayHorizontalLines}
           vertical={displayVerticalLines}
+          stroke={borderColor}
         />
       </LineChart>
     </ResponsiveContainer>

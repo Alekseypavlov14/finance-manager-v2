@@ -23,6 +23,7 @@ export function StatisticsBalanceChart() {
         displayValueKey='Balance'
         valueFormatter={valueFormatter}
         color={primaryColor}
+        displayHorizontalLines
         optimalDataDomain
       />
     </StatisticsBlock>

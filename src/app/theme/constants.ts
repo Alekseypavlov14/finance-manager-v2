@@ -10,7 +10,7 @@ export const borderColor = 'var(--grey-700)'
 export const themeConfig: ThemeConfig = {
   token: {
     colorPrimary: '#2F6BEB',
-    colorBorder: '#DDDDDD',
+    colorBorder: '#F0F0F0',
 
     colorBgContainer: '#FFFFFF',
     colorText: '#2A2D32',

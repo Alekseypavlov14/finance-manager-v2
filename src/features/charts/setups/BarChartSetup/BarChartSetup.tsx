@@ -84,8 +84,9 @@ export function BarChartSetup({
 
       <Bar 
         dataKey={'value'} 
-        fill={color} 
         name={displayValueKey} 
+        fill={color} 
+        radius={[ 8, 8, 8, 8 ]}
       />
 
       <Tooltip
