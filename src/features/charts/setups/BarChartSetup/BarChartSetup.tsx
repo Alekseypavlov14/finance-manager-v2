@@ -1,7 +1,7 @@
 import { Bar, BarChart, CartesianGrid, ReferenceLine, Tooltip, XAxis, YAxis } from 'recharts'
 import { getAdjustedTicks, getBalancedTicksIndexes } from '../../utils/get-adjusted-ticks'
 import { getOptimalDataDomainFromSample } from '../../utils/get-optimal-data-domain'
-import { primaryColor, textColor } from '@/app/theme'
+import { borderColor, primaryColor, textColor } from '@/app/theme'
 import { DEFAULT_CHART_HEIGHT } from '../../constants'
 import type { DataDomain } from '../../types/data-domain'
 import type { DataItem } from '../../types/data-item'
@@ -79,7 +79,10 @@ export function BarChartSetup({
       />
 
       {displayHorizontalReferenceLine ? (
-        <ReferenceLine y={horizontalReference} />
+        <ReferenceLine 
+          y={horizontalReference} 
+          stroke={borderColor}
+        />
       ) : null}
 
       <Bar 
