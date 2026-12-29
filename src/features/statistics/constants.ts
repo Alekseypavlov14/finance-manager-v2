@@ -3,6 +3,7 @@ import type { StatisticsGroupInterval } from './types/statistics-group-interval'
 
 export const statisticGroupIntervalWeek = 'week'
 export const statisticGroupIntervalMonth = 'month'
+export const statisticGroupIntervalYear = 'year'
 
 export const defaultStatisticsInterval: StatisticsGroupInterval = statisticGroupIntervalWeek
 export const defaultStatisticsGroupsAmount = 10
@@ -12,4 +13,5 @@ export const colorSequence: string[] = [ greenColor, redColor, yellowColor, prim
 export const statisticsGroupIntervals: StatisticsGroupInterval[] = [
   statisticGroupIntervalWeek,
   statisticGroupIntervalMonth,
+  statisticGroupIntervalYear,
 ]

@@ -1,1 +1,1 @@
-export type StatisticsGroupInterval = 'week' | 'month'
+export type StatisticsGroupInterval = 'week' | 'month' | 'year'
