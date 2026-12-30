@@ -1,4 +1,6 @@
-export * from './setups/SettingsForm'
+export * from './setups/SettingsDisplayGroup'
+export * from './setups/SettingsCurrenciesGroup'
+export * from './components/SettingsGroups'
 
 export * from './hooks/use-settings-persistence'
 export * from './hooks/use-reference-currency'

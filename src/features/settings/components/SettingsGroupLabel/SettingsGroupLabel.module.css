@@ -1,0 +1,8 @@
+.SettingsGroupLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--grey-500);
+
+  cursor: pointer;
+  user-select: none;
+}

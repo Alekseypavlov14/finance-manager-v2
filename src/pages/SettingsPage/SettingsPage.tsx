@@ -1,5 +1,5 @@
+import { SettingsCurrenciesGroup, SettingsDisplayGroup, SettingsGroups } from '@/features/settings'
 import { AppBurgerButton } from '@/widgets/AppBurgerButton'
-import { SettingsForm } from '@/features/settings'
 import { AppSidebar } from '@/widgets/AppSidebar'
 import { HeaderLogo } from '@/widgets/HeaderLogo'
 import { Container } from '@/shared/components/Container'
@@ -23,9 +23,15 @@ export function SettingsPage() {
 
         <Main>
           <Container>
-            <Palette round block>
-              <SettingsForm />
-            </Palette>
+            <SettingsGroups>
+              <Palette round block>
+                <SettingsDisplayGroup />
+              </Palette>
+  
+              <Palette round block>
+                <SettingsCurrenciesGroup />
+              </Palette>
+            </SettingsGroups>
           </Container>
         </Main>
       </Wrapper>
