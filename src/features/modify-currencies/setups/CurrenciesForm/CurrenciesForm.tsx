@@ -6,12 +6,10 @@ import { CurrenciesFormButton } from '../../components/CurrenciesFormButton'
 import { CurrenciesFormInput } from '../../components/CurrenciesFormInput'
 import { CurrenciesFormItem } from '../../components/CurrenciesFormItem'
 import { useNotifications } from '@/app/notifications'
+import { Icon, iconSizeS } from '@/shared/components/Icon'
 import type { ChangeEvent } from 'react'
 import type { Id } from '@/shared/types/entity'
 import styles from './CurrenciesForm.module.css'
-import pencilIcon from '../../icons/pencil.svg'
-import checkIcon from '../../icons/check.svg'
-import crossIcon from '../../icons/cross.svg'
 
 export function CurrenciesForm() {
   const currencies = useCurrenciesStore(currenciesSelector)
@@ -85,13 +83,20 @@ export function CurrenciesForm() {
           />
   
           {isModifyingById(currency.id) ? (
-            <CurrenciesFormItemButton onClick={createComposedDeleteHandlerById(currency.id)}>
-              <img src={crossIcon} />
+            <CurrenciesFormItemButton 
+              onClick={createComposedDeleteHandlerById(currency.id)}
+              className={styles.DeleteButton}
+            >
+              <Icon name='trash' size={iconSizeS} />
             </CurrenciesFormItemButton>
           ) : null}
 
           <CurrenciesFormItemButton onClick={createToggleModifyingIdHandlerById(currency.id)}>
-            <img src={isModifyingById(currency.id) ? checkIcon : pencilIcon} />
+            {isModifyingById(currency.id) ? (
+              <Icon name='check' size={iconSizeS} />
+            ) : (
+              <Icon name='pencil' size={iconSizeS} />
+            )}
           </CurrenciesFormItemButton>
         </CurrenciesFormItem>
       ))}
@@ -104,11 +109,11 @@ export function CurrenciesForm() {
           />
 
           <CurrenciesFormItemButton onClick={createSaveCreatingCurrencyHandlerByIndex(index)}>
-            <img src={checkIcon} />
+            <Icon name='check' size={iconSizeS} />
           </CurrenciesFormItemButton>
 
           <CurrenciesFormItemButton onClick={createClearCreatingCurrencyHandlerByIndex(index)}>
-            <img src={crossIcon} />
+            <Icon name='x' size={iconSizeS} />
           </CurrenciesFormItemButton>
         </CurrenciesFormItem>
       ))}

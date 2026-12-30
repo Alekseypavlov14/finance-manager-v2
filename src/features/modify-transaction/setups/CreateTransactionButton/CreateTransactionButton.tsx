@@ -1,6 +1,6 @@
 import { FloatingAreaButton } from '@/shared/components/FloatingAreaButton'
+import { Icon, iconSizeL } from '@/shared/components/Icon'
 import { useNavigation } from '@/app/navigation'
-import plusIcon from './plus.svg'
 
 export function CreateTransactionButton() {
   const { navigateCreateTransactionPage } = useNavigation()
@@ -10,7 +10,7 @@ export function CreateTransactionButton() {
       onClick={navigateCreateTransactionPage}
       filled 
     >
-      <img src={plusIcon} />
+      <Icon name="plus" size={iconSizeL} />
     </FloatingAreaButton>
   )
 }

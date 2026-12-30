@@ -1,0 +1,16 @@
+.Icon {
+  height: var(--size);
+  width: var(--size);
+}
+
+.Icon.S {
+  --size: 14px;
+}
+
+.Icon.M {
+  --size: 18px;
+}
+
+.Icon.L {
+  --size: 24px;
+}

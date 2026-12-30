@@ -1,3 +1,7 @@
 .CurrenciesFormInput {
   flex: 1 1 auto;
 }
+
+.CurrenciesFormInput:disabled {
+  background-color: var(--white);
+}
