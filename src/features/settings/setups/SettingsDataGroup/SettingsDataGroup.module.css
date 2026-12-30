@@ -1,0 +1,9 @@
+/* .SettingsDataGroup {} */
+
+.DataTransferButtons {
+  display: flex;
+  gap: 10px;
+}
+.DataTransferButtons > * {
+  flex: 1 0 auto;
+}

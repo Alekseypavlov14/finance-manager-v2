@@ -1,4 +1,4 @@
-import { SettingsCurrenciesGroup, SettingsDisplayGroup, SettingsGroups } from '@/features/settings'
+import { SettingsCurrenciesGroup, SettingsDataGroup, SettingsDisplayGroup, SettingsGroups } from '@/features/settings'
 import { AppBurgerButton } from '@/widgets/AppBurgerButton'
 import { AppSidebar } from '@/widgets/AppSidebar'
 import { HeaderLogo } from '@/widgets/HeaderLogo'
@@ -30,6 +30,10 @@ export function SettingsPage() {
   
               <Palette round block>
                 <SettingsCurrenciesGroup />
+              </Palette>
+
+              <Palette round block>
+                <SettingsDataGroup />
               </Palette>
             </SettingsGroups>
           </Container>
