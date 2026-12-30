@@ -12,3 +12,7 @@
 .AlignRight {
   align-items: flex-end;
 }
+
+.NoShrink {
+  flex-shrink: 0;
+}

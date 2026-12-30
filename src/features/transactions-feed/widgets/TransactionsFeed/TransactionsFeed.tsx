@@ -115,7 +115,7 @@ export function TransactionsFeed() {
                           </TransactionDate>
                         </TransactionColumn>
   
-                        <TransactionColumn align={transactionColumnAlignRight}>
+                        <TransactionColumn align={transactionColumnAlignRight} noShrink>
                           <TransactionAmount>
                             {receivingTransactionTypes.includes(transaction.type) ? (
                               <span className={styles.Receiving}>{formatAmountWithCurrency(transaction.received.amount, transaction.received.currencyId)}</span>
