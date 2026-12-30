@@ -7,6 +7,6 @@ export function useNotifications() {
     createSuccessNotification: message.success,
     createWarningNotification: message.warning,
     createErrorNotification: message.error,
-    createInfoNotifications: message.info,
+    createInfoNotification: message.info,
   })
 }

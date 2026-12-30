@@ -32,7 +32,7 @@ export function CurrenciesForm() {
   const { 
     createSuccessNotification, 
     createWarningNotification,
-    createInfoNotifications, 
+    createInfoNotification, 
   } = useNotifications()
 
   function createComposedDeleteHandlerById(id: Id) {
@@ -42,7 +42,7 @@ export function CurrenciesForm() {
       if (!isDeletableById(id)) return createWarningNotification('This currency is in use')
       
       deleteHandler()
-      createInfoNotifications('The currency is deleted')
+      createInfoNotification('The currency is deleted')
     }
   }
 
@@ -60,7 +60,7 @@ export function CurrenciesForm() {
 
     return () => {
       clearHandler()
-      createInfoNotifications('The currency is cleared')
+      createInfoNotification('The currency is cleared')
     }
   }
 
