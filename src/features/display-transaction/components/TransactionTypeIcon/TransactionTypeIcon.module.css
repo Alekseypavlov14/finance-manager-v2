@@ -1,0 +1,21 @@
+.TransactionTypeIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 40px;
+  aspect-ratio: 1;
+
+  padding: 10px;
+  background: var(--grey-800);
+  border-radius: 8px;
+}
+
+.Deposit {
+  color: var(--green);
+  background-color: var(--green-light);
+}
+.Exchange {
+  color: var(--primary);
+  background-color: var(--primary-light);
+}

@@ -1,9 +1,5 @@
 .TransactionAmount {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 500;
-  color: var(--black);
-
-  display: flex;
-  align-items: center;
-  gap: 5px;
+  color: var(--grey-100);
 }

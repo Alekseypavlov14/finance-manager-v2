@@ -1,11 +1,5 @@
 .Transaction {
-  border-radius: 10px;
-  padding: 10px;
-}
-
-.Positive {
-  border-left: 5px solid var(--green);
-}
-.Negative {
-  border-left: 5px solid var(--grey-400);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px; 
 }

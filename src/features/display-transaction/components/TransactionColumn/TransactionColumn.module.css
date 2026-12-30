@@ -1,5 +1,14 @@
 .TransactionColumn {
   display: flex;
+  flex-direction: column;
+}
+
+.AlignLeft {
+  align-items: flex-start;
+}
+.AlignCenter {
   align-items: center;
-  gap: 10px;
+}
+.AlignRight {
+  align-items: flex-end;
 }
