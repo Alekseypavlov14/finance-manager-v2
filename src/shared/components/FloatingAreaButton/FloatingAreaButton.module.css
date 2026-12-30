@@ -9,7 +9,7 @@
   box-shadow: var(--shadow);
 
   background-color: var(--white);
-  color: var(--black);
+  color: var(--grey-100);
 
   display: flex;
   align-items: center;

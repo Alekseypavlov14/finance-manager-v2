@@ -19,13 +19,13 @@
 .CurrenciesLabel {
   font-size: 16px;
   font-weight: 500;
-  color: var(--grey-200);
+  color: var(--grey-100);
   line-height: 1;
 }
 
 .CurrenciesValue {
   font-size: 16px;
-  color: var(--grey-200);
+  color: var(--grey-100);
   letter-spacing: -0.6px;
   line-height: 1;
 

@@ -1,11 +1,10 @@
-import type { ComponentProps } from 'react'
 import { iconSizeM, mapIconSizeToClassName, type IconSize } from './constants'
-import { DynamicIcon } from 'lucide-react/dynamic'
+import { DynamicIcon, type IconName } from 'lucide-react/dynamic'
 import styles from './Icon.module.css'
 import clsx from 'clsx'
 
-interface IconProps {
-  name: ComponentProps<typeof DynamicIcon>['name']
+export interface IconProps {
+  name: IconName
   size?: IconSize
 }
 
