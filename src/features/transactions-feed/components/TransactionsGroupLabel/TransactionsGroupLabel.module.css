@@ -1,7 +1,7 @@
 .TransactionsGroupLabel {
   font-size: 12px;
-  font-weight: 400;
-  color: var(--grey-400);
+  font-weight: 500;
+  color: var(--grey-500);
 
   display: flex;
   align-items: center;

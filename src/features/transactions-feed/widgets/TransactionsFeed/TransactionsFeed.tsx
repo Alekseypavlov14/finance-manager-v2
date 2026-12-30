@@ -1,5 +1,5 @@
-import { formatTransactionDate, Transaction, TransactionAmount, TransactionComment, TransactionDate, TransactionRow, useDisplayTransactions } from '@/features/display-transaction'
-import { losingTransactionTypes, receivingTransactionTypes, transactionsSelector, transactionTypeDeposit, transactionTypeWithdraw, useTransactionsStore } from '@/entities/transactions'
+import { formatTransactionDate, Transaction, TransactionAmount, TransactionColumn, transactionColumnAlignRight, TransactionComment, TransactionContent, TransactionDate, TransactionReferenceAmount, TransactionRow, TransactionTypeIcon, useDisplayTransactions } from '@/features/display-transaction'
+import { losingTransactionTypes, receivingTransactionTypes, transactionsSelector, useTransactionsStore, type TransactionEntity } from '@/entities/transactions'
 import { displayTransactionsAmountSelector, displayTransactionsCommentsSelector, useReferenceCurrency, useSettingsStore } from '@/features/settings'
 import { currentPageSelector, updateCurrentPageSelector } from '@/shared/utils/pagination'
 import { groupingModeSelector, useTransactionsFeedStore } from '../../transactions-feed.store'
@@ -18,6 +18,7 @@ import { formatAsMoney } from '@/shared/utils/formatters'
 import { useNavigation } from '@/app/navigation'
 import { Placeholder } from '@/shared/components/Placeholder'
 import { Pagination } from 'antd'
+import { Palette } from '@/shared/components/Palette'
 import styles from './TransactionsFeed.module.css'
 
 export function TransactionsFeed() {
@@ -26,8 +27,8 @@ export function TransactionsFeed() {
   const transactions = useTransactionsStore(transactionsSelector)
   const { navigateUpdateTransactionPage } = useNavigation()
 
+  const { getCurrencyRate, getMoneyAmountInUSD } = useCurrencyRates()
   const referenceCurrency = useReferenceCurrency()
-  const { getCurrencyRate } = useCurrencyRates()
   const referenceCurrencyRate = getCurrencyRate(referenceCurrency.code)
 
   const transactionGroups = useTransactionsGroups()
@@ -53,6 +54,30 @@ export function TransactionsFeed() {
     return `${formatAsMoney(lost)} ${referenceCurrency.code}` 
   }
 
+  function formatTransactionAmountInReferenceCurrency(transaction: TransactionEntity): string {
+    if (receivingTransactionTypes.includes(transaction.type) && losingTransactionTypes.includes(transaction.type)) {
+      const receivingAmount = getMoneyAmountInUSD(transaction.received) * referenceCurrencyRate
+      const receivingFragment = formatAmountWithCurrency(receivingAmount, referenceCurrency.id)
+
+      const losingAmount = getMoneyAmountInUSD(transaction.lost) * referenceCurrencyRate
+      const losingFragment = formatAmountWithCurrency(-losingAmount, referenceCurrency.id)
+
+      return `${receivingFragment} ${losingFragment}`
+    } 
+    
+    else if (receivingTransactionTypes.includes(transaction.type)) {
+      const amount = getMoneyAmountInUSD(transaction.received) * referenceCurrencyRate
+      return formatAmountWithCurrency(amount, referenceCurrency.id)
+    } 
+    
+    else if (losingTransactionTypes.includes(transaction.type)) {
+      const amount = getMoneyAmountInUSD(transaction.lost) * referenceCurrencyRate
+      return formatAmountWithCurrency(-amount, referenceCurrency.id)
+    } 
+
+    else return ''
+  }
+
   return (
     <div className={styles.TransactionsFeed}>
       <TransactionsGroups>
@@ -67,39 +92,52 @@ export function TransactionsFeed() {
               </div>
             </TransactionsGroupLabel>
 
-            <TransactionsGroupList>
-              {group.transactions.map(transaction => (
-                <Transaction 
-                  positive={transaction.type === transactionTypeDeposit}
-                  negative={transaction.type === transactionTypeWithdraw}
-                  onClick={() => navigateUpdateTransactionPage(transaction.id)}
-                  key={transaction.id}
-                >
-                  <TransactionRow>
-                    <TransactionAmount>
-                      {receivingTransactionTypes.includes(transaction.type) ? (
-                        <span className={styles.Receiving}>{formatAmountWithCurrency(transaction.received.amount, transaction.received.currencyId)}</span>
-                      ) : null}
-                      {losingTransactionTypes.includes(transaction.type) ? (
-                        <span className={styles.Losing}>{formatAmountWithCurrency(-transaction.lost.amount, transaction.lost.currencyId)}</span>
-                      ) : null}
-                    </TransactionAmount>
+            <Palette className={styles.TransactionsBlock}>
+              <TransactionsGroupList>
+                {group.transactions.map(transaction => (
+                  <Transaction 
+                    onClick={() => navigateUpdateTransactionPage(transaction.id)}
+                    key={transaction.id}
+                  >
+                    <TransactionTypeIcon transactionType={transaction.type} />
+  
+                    <TransactionContent>
+                      <TransactionRow>
+                        <TransactionColumn>
+                          {displayTransactionsComments ? (
+                            <TransactionComment>
+                              {transaction.description}
+                            </TransactionComment>  
+                          ) : null}
+  
+                          <TransactionDate>
+                            {formatTransactionDate(transaction.date)}
+                          </TransactionDate>
+                        </TransactionColumn>
+  
+                        <TransactionColumn align={transactionColumnAlignRight}>
+                          <TransactionAmount>
+                            {receivingTransactionTypes.includes(transaction.type) ? (
+                              <span className={styles.Receiving}>{formatAmountWithCurrency(transaction.received.amount, transaction.received.currencyId)}</span>
+                            ) : null}
 
-                    <TransactionDate>
-                      {formatTransactionDate(transaction.date)}
-                    </TransactionDate>
-                  </TransactionRow>
+                            &nbsp;
 
-                  {displayTransactionsComments ? (
-                    <TransactionRow>
-                      <TransactionComment>
-                        {transaction.description}
-                      </TransactionComment>  
-                    </TransactionRow>
-                  ) : null}
-                </Transaction>
-              ))}
-            </TransactionsGroupList>
+                            {losingTransactionTypes.includes(transaction.type) ? (
+                              <span className={styles.Losing}>{formatAmountWithCurrency(-transaction.lost.amount, transaction.lost.currencyId)}</span>
+                            ) : null}
+                          </TransactionAmount>
+                      
+                          <TransactionReferenceAmount>
+                            {formatTransactionAmountInReferenceCurrency(transaction)}
+                          </TransactionReferenceAmount>
+                        </TransactionColumn>
+                      </TransactionRow>
+                    </TransactionContent>
+                  </Transaction>
+                ))}
+              </TransactionsGroupList>
+            </Palette>
           </TransactionsGroup>
         ))}
 
