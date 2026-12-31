@@ -1,5 +1,5 @@
 import type { StatisticsIncomesDataItem } from './data-item'
-import type { TransactionMoney } from '@/entities/transactions'
+import { transactionTypeDeposit, type TransactionMoney } from '@/entities/transactions'
 import { getTransactionsGroupLabel } from '../../utils/get-transactions-group-label'
 import { useStatisticApproaches } from '../../hooks/use-statistics-approaches'
 import { useTransactionsGroups } from '../../hooks/use-transactions-groups'
@@ -17,7 +17,9 @@ export function useStatisticsIncomesData() {
   if (!referenceCurrencyRate) return []
 
   return statisticsGroups.map<StatisticsIncomesDataItem>(group => {
-    const money: TransactionMoney[] = group.transactions.map(transaction => transaction.received)
+    const transactions = group.transactions.filter(transaction => transaction.type === transactionTypeDeposit)
+
+    const money: TransactionMoney[] = transactions.map(transaction => transaction.received)
     const amount = getTransactionsTotalAmount(money) * referenceCurrencyRate
     
     return ({
