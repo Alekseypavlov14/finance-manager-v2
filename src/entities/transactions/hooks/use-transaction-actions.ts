@@ -26,14 +26,7 @@ export function useTransactionsActions() {
   } 
 
   function updateTransaction(id: Id, data: TransactionData) {
-    const transaction = transactions.find(transaction => transaction.id === id)
-    if (!transaction) return
-
-    const newTransaction: TransactionEntity = { id, ...data }
-
-    const oldTransactions = transactions.filter(transaction => transaction.id !== id)
-    const newTransactions = oldTransactions.concat([ newTransaction ])
-    updateTransactions(newTransactions)
+    updateTransactions(transactions.map(transaction => transaction.id === id ? { id, ...data } : transaction))
   }
 
   function deleteTransaction(id: Id) {

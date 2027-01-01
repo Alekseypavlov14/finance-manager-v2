@@ -4,8 +4,5 @@ import { useEffect } from 'react'
 
 export function useTransactionsPersistence() {
   const transactions = useTransactionsStore(transactionsSelector)
-
-  useEffect(() => {
-    transactionsLocalStorage.setValue(transactions)
-  }, [transactions])
+  useEffect(() => transactionsLocalStorage.setValue(transactions), [transactions])
 }
