@@ -110,10 +110,9 @@ export function LineChartSetup({
         />
 
         <Tooltip
-          contentStyle={{ color: tooltipColor }}
+          contentStyle={{ color: tooltipColor, borderRadius: 10 }}
           labelStyle={{ fontWeight: 500 }}
           cursor={{ opacity: 0.3 }}
-
           itemStyle={{ color: tooltipColor }}
           formatter={valueFormatter}
         />

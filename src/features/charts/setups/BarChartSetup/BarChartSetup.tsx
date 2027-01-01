@@ -92,7 +92,7 @@ export function BarChartSetup({
       />
 
       <Tooltip
-        contentStyle={{ color: tooltipColor }}  
+        contentStyle={{ color: tooltipColor, borderRadius: 10 }}  
         labelStyle={{ fontWeight: 500 }}
         cursor={{ opacity: 0.3 }}
 
