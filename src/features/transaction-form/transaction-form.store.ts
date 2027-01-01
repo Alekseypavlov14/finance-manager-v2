@@ -1,5 +1,6 @@
 import type { TransactionData, TransactionMoney, TransactionType } from '@/entities/transactions'
 import { defaultTransactionFormData } from './constants'
+import type { Nullable } from '@/shared/types/nullable'
 import type { Id } from '@/shared/types/entity'
 import { create } from 'zustand'
 
@@ -8,6 +9,8 @@ export interface TransactionFormState extends TransactionData {}
 export interface TransactionFormActions {
   updateTransactionType: (transactionType: TransactionType) => void
   updateTransactionDescription: (transactionDescription: string) => void
+
+  updateCategoryId: (categoryId: Nullable<Id>) => void
 
   updateTransactionReceived: (transactionReceived: TransactionMoney) => void
   updateTransactionReceivedAmount: (amount: number) => void
@@ -28,6 +31,8 @@ export const useTransactionFormStore = create<TransactionFormStore>(set => ({
   updateTransactionType: (transactionType) => set(state => ({ ...state, type: transactionType })),
   updateTransactionDescription: (transactionDescription) => set(state => ({ ...state, description: transactionDescription })),
 
+  updateCategoryId: (categoryId) => set({ categoryId }),
+
   updateTransactionReceived: (transactionReceived) => set(state => ({ ...state, received: transactionReceived })),
   updateTransactionReceivedAmount: (amount) => set(state => ({ ...state, received: { amount, currencyId: state.received.currencyId }})),
   updateTransactionReceivedCurrencyId: (currencyId) => set(state => ({ ...state, received: { amount: state.received.amount, currencyId: currencyId }})),
@@ -41,12 +46,14 @@ export const useTransactionFormStore = create<TransactionFormStore>(set => ({
 
 export const transactionTypeSelector = (store: TransactionFormStore) => store.type
 export const transactionDescriptionSelector = (store: TransactionFormStore) => store.description
+export const transactionCategoryIdSelector = (store: TransactionFormStore) => store.categoryId
 export const transactionReceivedSelector = (store: TransactionFormStore) => store.received
 export const transactionLostSelector = (store: TransactionFormStore) => store.lost
 export const transactionDateSelector = (store: TransactionFormStore) => store.date
 
 export const updateTransactionTypeSelector = (store: TransactionFormStore) => store.updateTransactionType
 export const updateTransactionDescriptionSelector = (store: TransactionFormStore) => store.updateTransactionDescription
+export const updateTransactionCategoryIdSelector = (store: TransactionFormStore) => store.updateCategoryId
 export const updateTransactionReceivedSelector = (store: TransactionFormStore) => store.updateTransactionReceived
 export const updateTransactionReceivedAmountSelector = (store: TransactionFormStore) => store.updateTransactionReceivedAmount
 export const updateTransactionReceivedCurrencyIdSelector = (store: TransactionFormStore) => store.updateTransactionReceivedCurrencyId

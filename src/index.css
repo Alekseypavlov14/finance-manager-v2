@@ -62,3 +62,8 @@ body {
 svg, g, path {
   outline: none;
 }
+
+/* antd custom styles */
+.ant-select-item.ant-select-item-option-active {
+  color: #fff;
+}

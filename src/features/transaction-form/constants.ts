@@ -5,6 +5,8 @@ export const defaultTransactionFormData: TransactionData = {
   type: defaultTransactionType,
   description: '',
 
+  categoryId: null,
+
   received: {
     amount: 0,
     currencyId: 0,

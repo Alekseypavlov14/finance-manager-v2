@@ -1,12 +1,13 @@
-import { transactionDateSelector, transactionDescriptionSelector, transactionLostSelector, transactionReceivedSelector, transactionTypeSelector, updateTransactionDateSelector, updateTransactionDescriptionSelector, updateTransactionLostAmountSelector, updateTransactionLostCurrencyIdSelector, updateTransactionReceivedAmountSelector, updateTransactionReceivedCurrencyIdSelector, updateTransactionTypeSelector, useTransactionFormStore } from '../../transaction-form.store'
+import type { Option } from '@/shared/types/option'
+import { transactionCategoryIdSelector, transactionDateSelector, transactionDescriptionSelector, transactionLostSelector, transactionReceivedSelector, transactionTypeSelector, updateTransactionCategoryIdSelector, updateTransactionDateSelector, updateTransactionDescriptionSelector, updateTransactionLostAmountSelector, updateTransactionLostCurrencyIdSelector, updateTransactionReceivedAmountSelector, updateTransactionReceivedCurrencyIdSelector, updateTransactionTypeSelector, useTransactionFormStore } from '../../transaction-form.store'
 import { losingTransactionTypes, receivingTransactionTypes, transactionTypes, type TransactionData } from '@/entities/transactions'
 import { currenciesSelector, getCurrencyOption, useCurrenciesStore } from '@/entities/currency'
+import { categoriesSelector, getCategoryOption, useCategoriesStore } from '@/entities/categories'
 import { convertDayjsToMilliseconds } from '@/shared/utils/datetime'
 import { DatePicker, Input, Select } from 'antd'
 import { useLoadInitialData } from '../../hooks/use-load-initial-data'
 import { useDependencies } from '../../hooks/use-dependencies'
 import { FieldColumn } from '@/shared/components/FieldColumn'
-import type { Option } from '@/shared/types/option'
 import { NumberInput } from '@/shared/components/NumberInput'
 import { FieldLabel } from '@/shared/components/FieldLabel'
 import { Field } from '@/shared/components/Field'
@@ -26,12 +27,14 @@ export function TransactionForm({
 
   const transactionType = useTransactionFormStore(transactionTypeSelector)
   const transactionDescription = useTransactionFormStore(transactionDescriptionSelector)
+  const transactionCategoryId = useTransactionFormStore(transactionCategoryIdSelector)
   const transactionReceived = useTransactionFormStore(transactionReceivedSelector)
   const transactionLost = useTransactionFormStore(transactionLostSelector)
   const transactionDate = useTransactionFormStore(transactionDateSelector)
 
   const updateTransactionType = useTransactionFormStore(updateTransactionTypeSelector)
   const updateTransactionDescription = useTransactionFormStore(updateTransactionDescriptionSelector)
+  const updateTransactionCategoryId = useTransactionFormStore(updateTransactionCategoryIdSelector)
   const updateTransactionReceivedAmount = useTransactionFormStore(updateTransactionReceivedAmountSelector)
   const updateTransactionReceivedCurrencyId = useTransactionFormStore(updateTransactionReceivedCurrencyIdSelector)
   const updateTransactionLostAmount = useTransactionFormStore(updateTransactionLostAmountSelector)
@@ -42,6 +45,9 @@ export function TransactionForm({
 
   const currencies = useCurrenciesStore(currenciesSelector)
   const currencyOptions = currencies.map(getCurrencyOption)
+
+  const categories = useCategoriesStore(categoriesSelector)
+  const categoryOptions = categories.map(getCategoryOption)
 
   return (
     <Form>
@@ -101,6 +107,19 @@ export function TransactionForm({
         <Input 
           onChange={e => updateTransactionDescription(e.target.value)}
           value={transactionDescription}
+        />
+      </Field>
+
+      <Field>
+        <FieldLabel>Category:</FieldLabel>
+
+        <Select
+          options={categoryOptions}
+          value={transactionCategoryId}
+          onChange={categoryId => updateTransactionCategoryId(categoryId)}
+          className={styles.CategorySelect}
+          placeholder="No category"
+          allowClear
         />
       </Field>
 

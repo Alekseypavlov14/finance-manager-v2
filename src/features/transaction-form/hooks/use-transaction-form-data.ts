@@ -1,9 +1,10 @@
 import type { TransactionData } from '@/entities/transactions'
-import { useTransactionFormStore, transactionTypeSelector, transactionDescriptionSelector, transactionReceivedSelector, transactionLostSelector, transactionDateSelector } from '../transaction-form.store'
+import { useTransactionFormStore, transactionTypeSelector, transactionDescriptionSelector, transactionReceivedSelector, transactionLostSelector, transactionDateSelector, transactionCategoryIdSelector } from '../transaction-form.store'
 
 export function useTransactionFormData(): TransactionData {
   const transactionType = useTransactionFormStore(transactionTypeSelector)
   const transactionDescription = useTransactionFormStore(transactionDescriptionSelector)
+  const transactionCategoryId = useTransactionFormStore(transactionCategoryIdSelector)
   const transactionReceived = useTransactionFormStore(transactionReceivedSelector)
   const transactionLost = useTransactionFormStore(transactionLostSelector)
   const transactionDate = useTransactionFormStore(transactionDateSelector)
@@ -11,6 +12,8 @@ export function useTransactionFormData(): TransactionData {
   return ({
     type: transactionType,
     description: transactionDescription,
+
+    categoryId: transactionCategoryId,
 
     received: transactionReceived,
     lost: transactionLost,

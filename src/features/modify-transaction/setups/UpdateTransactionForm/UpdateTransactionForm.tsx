@@ -21,17 +21,19 @@ export function UpdateTransactionForm({
 
   const { createSuccessNotification } = useNotifications()
 
+  function updateTransactionHandler() {
+    updateTransaction(transaction.id, transactionFormData)
+    createSuccessNotification('Transaction is updated')
+    onSave()
+  }
+
   return (
     <div className={styles.UpdateTransactionForm}>
       <TransactionForm initialTransactionData={transaction} />
 
       <FormActions>
         <Button 
-          onClick={() => {
-            updateTransaction(transaction.id, transactionFormData)
-            createSuccessNotification('Transaction is updated')
-            onSave()
-          }}
+          onClick={updateTransactionHandler}
           type='primary'
         >
           Update transaction
