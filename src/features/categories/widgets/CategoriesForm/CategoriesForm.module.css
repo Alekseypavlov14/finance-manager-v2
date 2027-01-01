@@ -1,0 +1,14 @@
+.CategoriesForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.Title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.DeleteButton {
+  color: var(--red);
+}

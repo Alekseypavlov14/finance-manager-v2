@@ -1,4 +1,5 @@
 import type { Entity, Id } from '@/shared/types/entity'
+import type { Nullable } from '@/shared/types/nullable'
 
 export interface TransactionMoney {
   currencyId: Id
@@ -10,6 +11,8 @@ export type TransactionType = 'withdraw' | 'deposit' | 'exchange'
 export interface TransactionData {
   type: TransactionType
   description: string
+
+  categoryId: Nullable<Id>
 
   received: TransactionMoney
   lost: TransactionMoney

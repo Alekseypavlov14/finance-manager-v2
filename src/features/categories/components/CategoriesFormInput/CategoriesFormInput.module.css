@@ -1,0 +1,7 @@
+.CategoriesFormInput {
+  flex: 1 1 auto;
+}
+
+.CategoriesFormInput:disabled {
+  background-color: var(--white);
+}

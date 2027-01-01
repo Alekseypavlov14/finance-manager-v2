@@ -10,6 +10,7 @@ export function useNavigation() {
     navigateCreateTransactionPage: () => navigate('/transactions/create'),
     navigateUpdateTransactionPage: (id: Id) => navigate(`/transactions/${id}/update`),
     navigateCurrenciesPage: () => navigate('/currencies'),
+    navigateCategoriesPage: () => navigate('/categories'),
     navigateSettingsPage: () => navigate('/settings')
   })
 }
