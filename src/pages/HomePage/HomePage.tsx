@@ -29,9 +29,7 @@ export function HomePage() {
         <Main>
           <Container>
             <StatisticsBlocks>
-              <Palette round block>
-                <StatisticsCurrenciesChart />
-              </Palette>
+              <StatisticsCurrenciesChart />
 
               <Palette round block>
                 <StatisticsBalanceChart />

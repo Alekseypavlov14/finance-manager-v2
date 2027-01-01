@@ -1,44 +1,69 @@
-.Currencies {
-  width: 100%;
-  margin-top: 10px;
-
+.CurrenciesChart {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  
-  border-top: 1px solid var(--grey-800);
-  padding-top: 10px;
 }
 
-.CurrenciesLine {
+.CurrenciesBlocks {
+  width: 100%;
   display: grid;
-  grid-template-columns: 50px 1fr 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 5px;
 }
 
-.CurrenciesLabel {
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--grey-100);
-  line-height: 1;
+.CurrenciesBlock {
+  padding: 10px;
+  border-radius: 10px;
 }
 
-.CurrenciesValue {
-  font-size: 16px;
-  color: var(--grey-100);
-  letter-spacing: -0.6px;
-  line-height: 1;
-
-  font-family: 'Roboto Mono';
-  text-align: right;
+.CurrenciesBlockHeader {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 5px;
 }
 
-.CurrenciesValue strong {
+.CurrenciesBlockLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.7ch;
+  
+  font-size: 10px;
   font-weight: 500;
+  color: var(--grey-500);
+}
+.CurrenciesBlockPercent {
+  font-size: 10px;
+  color: var(--grey-500);
+}
+
+/* .CurrenciesBlockBody {} */
+.CurrenciesBlockValue {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--grey-100);
+  letter-spacing: -0.3px;
+}
+.CurrenciesBlockReference {
+  font-size: 12px;
+  color: var(--grey-500);
+  letter-spacing: -0.3px;
 }
 
 .Total {
-  padding-top: 10px;
+  padding: 10px;
+  border-radius: 10px;
+}
+.TotalLabel {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--grey-500);
+  padding-bottom: 5px;
+}
+.TotalValue {
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--grey-100);
+  letter-spacing: -0.3px;
+  line-height: 1;
 }
 
 .CurrenciesFallback {
