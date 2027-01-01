@@ -1,9 +1,17 @@
-import { displayTransactionsAmountSelector, displayTransactionsCommentsSelector, referenceCurrencyIdSelector, useSettingsStore } from '../settings.store'
 import { settingsLocalStorage } from './../settings.storage'
 import { useEffect } from 'react'
+import {
+  displayTransactionsAmountSelector,
+  displayTransactionsCommentsSelector,
+  referenceCurrencyIdSelector,
+  statisticsShowBalanceTrendLineSelector,
+  useSettingsStore,
+} from '../settings.store'
 
 export function useSettingsPersistence() {
   const referenceCurrencyId = useSettingsStore(referenceCurrencyIdSelector)
+
+  const statisticsShowBalanceTrendLine = useSettingsStore(statisticsShowBalanceTrendLineSelector)
 
   const displayTransactionsComments = useSettingsStore(displayTransactionsCommentsSelector)
   const displayTransactionsAmount = useSettingsStore(displayTransactionsAmountSelector)
@@ -11,11 +19,13 @@ export function useSettingsPersistence() {
   useEffect(() => {
     settingsLocalStorage.setValue({
       referenceCurrencyId,
+      statisticsShowBalanceTrendLine,
       displayTransactionsComments,
       displayTransactionsAmount,
     })
   }, [
     referenceCurrencyId,
+    statisticsShowBalanceTrendLine,
     displayTransactionsComments,
     displayTransactionsAmount,
   ])
