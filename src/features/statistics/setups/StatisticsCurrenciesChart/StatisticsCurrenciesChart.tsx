@@ -49,10 +49,6 @@ export function StatisticsCurrenciesChart() {
           </div>
         ))}
       </div>
-
-      {groups.length ? null : (
-        <div className={styles.CurrenciesFallback}>No data added</div>
-      )}
     </StatisticsBlock>
   )
 }
