@@ -1,0 +1,16 @@
+.DistributionChartSetup {
+  width: 100%;
+}
+.DistributionChartSetup.Round {
+  border-radius: 100vh;
+  overflow: hidden;
+}
+
+.Bar {
+  display: flex;
+  overflow: hidden;
+}
+
+.Segment {
+  flex: 0 0;
+}

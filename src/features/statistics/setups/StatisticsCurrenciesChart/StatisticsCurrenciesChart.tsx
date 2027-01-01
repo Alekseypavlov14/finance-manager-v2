@@ -1,5 +1,6 @@
 import { formatAsMoney, formatAsPercent } from '@/shared/utils/formatters'
 import { useStatisticsCurrenciesData } from '../../diagrams/currencies'
+import { DistributionChartSetup, type DataItem } from '@/features/charts'
 import { useReferenceCurrency } from '@/features/settings'
 import { StatisticsBlock } from '../../components/StatisticsBlock'
 import { ColorIndicator } from '@/shared/components/ColorIndicator'
@@ -11,6 +12,11 @@ export function StatisticsCurrenciesChart() {
   const { groups, total } = useStatisticsCurrenciesData()
   const referenceCurrency = useReferenceCurrency()
 
+  const data = groups.map<DataItem>(group => ({
+    label: group.nominal.currency.code,
+    value: group.real.value,
+  }))
+
   return (
     <StatisticsBlock className={styles.CurrenciesChart}>
       <Palette className={styles.Total}>
@@ -20,6 +26,12 @@ export function StatisticsCurrenciesChart() {
           <strong>{formatAsMoney(total)} {referenceCurrency.code}</strong>
         </div>
       </Palette>
+
+      <DistributionChartSetup 
+        data={data}
+        colors={colorSequence}
+        round
+      />
       
       <div className={styles.CurrenciesBlocks}>
         {groups.map((data, index) => (
