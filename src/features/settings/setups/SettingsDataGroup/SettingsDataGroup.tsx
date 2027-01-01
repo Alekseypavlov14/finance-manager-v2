@@ -1,8 +1,10 @@
 import { updateTransactionsSelector, useTransactionsStore } from '@/entities/transactions'
 import { updateCurrenciesSelector, useCurrenciesStore } from '@/entities/currency'
+import { updateCategoriesSelector, useCategoriesStore } from '@/entities/categories'
 import { DataExportButton, DataImportButton } from '@/features/data-transfer'
 import { transactionsPipeline } from '../../pipelines/transactions.pipeline'
 import { currenciesPipeline } from '../../pipelines/currencies.pipeline'
+import { categoriesPipeline } from '../../pipelines/categories.pipeline'
 import { SettingsGroupLabel } from '../../components/SettingsGroupLabel'
 import { SettingsFieldLabel } from '../../components/SettingsFieldLabel'
 import { useNotifications } from '@/app/notifications'
@@ -16,6 +18,7 @@ export function SettingsDataGroup() {
 
   const updateTransactions = useTransactionsStore(updateTransactionsSelector)
   const updateCurrencies = useCurrenciesStore(updateCurrenciesSelector)
+  const updateCategories = useCategoriesStore(updateCategoriesSelector)
 
   async function importTransactionsHandler() {
     try {
@@ -63,6 +66,29 @@ export function SettingsDataGroup() {
     }
   }
 
+  async function importCategoriesHandler() {
+    try {
+      const categories = await categoriesPipeline.importData()
+      if (!categories) return createErrorNotification('The categories are not imported')
+
+      updateCategories(categories)
+      createSuccessNotification('The categories are imported')
+    } catch {
+      createErrorNotification('Failed to import categories')
+    }
+  }
+
+  async function exportCategoriesHandler() {
+    try {
+      const categories = await categoriesPipeline.exportData()
+      if (!categories) return createErrorNotification('The categories are not exported')
+
+      createSuccessNotification('The categories are exported')
+    } catch {
+      createErrorNotification('Failed to export categories')
+    }
+  }
+
   return (
     <SettingsGroup className={styles.SettingsDataGroup}>
       <SettingsGroupLabel>Data</SettingsGroupLabel>
@@ -93,6 +119,22 @@ export function SettingsDataGroup() {
           </DataImportButton>
 
           <DataExportButton onClick={exportCurrenciesHandler}>
+            <Icon name='arrow-up-from-line' />
+            <span>Export</span>
+          </DataExportButton>
+        </div>
+      </SettingsField>
+
+      <SettingsField>
+        <SettingsFieldLabel>Categories</SettingsFieldLabel>
+
+        <div className={styles.DataTransferButtons}>
+          <DataImportButton onClick={importCategoriesHandler}>
+            <Icon name='arrow-down-to-line' />
+            <span>Import</span>
+          </DataImportButton>
+
+          <DataExportButton onClick={exportCategoriesHandler}>
             <Icon name='arrow-up-from-line' />
             <span>Export</span>
           </DataExportButton>

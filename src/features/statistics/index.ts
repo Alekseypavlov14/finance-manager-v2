@@ -10,11 +10,13 @@ export * from './setups/StatisticsCurrenciesChart'
 export * from './setups/StatisticsBalanceChart'
 export * from './setups/StatisticsIncomesChart'
 export * from './setups/StatisticsExpensesChart'
+export * from './setups/StatisticsCategoriesChart'
 
 export * from './diagrams/balance'
 export * from './diagrams/incomes'
 export * from './diagrams/expenses'
 export * from './diagrams/currencies'
+export * from './diagrams/categories'
 
 export * from './components/StatisticsBlocks'
 export * from './components/StatisticsBlock'

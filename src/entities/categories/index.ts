@@ -6,3 +6,5 @@ export * from './hooks/use-categories-actions'
 export * from './hooks/use-categories-persistence'
 
 export * from './utils/get-category-option'
+
+export * from './constants'

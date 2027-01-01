@@ -1,0 +1,41 @@
+.StatisticsCategoriesChart {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.CategoriesTitle {
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--grey-500);
+}
+
+.CategoriesBlocks {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+}
+
+.CategoriesBlock {
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.CategoriesBlockLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.7ch;
+  
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--grey-500);
+
+  padding-bottom: 5px;
+}
+.CategoriesBlockPercent {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--grey-100);
+  letter-spacing: -0.3px;
+}
